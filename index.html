@@ -1,0 +1,2212 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>六年級數學：扇形面積計算大挑戰（華麗街機闖關版）</title>
+  <style>
+    :root {
+      --bg-grad: linear-gradient(135deg, #e0e7ff 0%, #f0f9ff 50%, #fef3c7 100%);
+      --card: rgba(255, 255, 255, 0.94);
+      --primary: #2563eb;
+      --primary-dark: #1d4ed8;
+      --success: #16a34a;
+      --success-dark: #15803d;
+      --accent: #f59e0b;
+      --accent-dark: #d97706;
+      --text: #1e293b;
+      --muted: #64748b;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Microsoft JhengHei", "PingFang TC", sans-serif;
+      background: var(--bg-grad);
+      min-height: 100vh;
+      color: var(--text);
+      line-height: 1.5;
+    }
+
+    header {
+      background: linear-gradient(90deg, #0f172a 0%, #1e3a8a 50%, #1d4ed8 100%);
+      color: white;
+      padding: 14px 24px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      box-shadow: 0 4px 20px rgba(15, 23, 42, 0.25);
+      border-bottom: 3px solid #3b82f6;
+    }
+
+    header h1 {
+      margin: 0;
+      font-size: 1.35rem;
+      letter-spacing: 0.5px;
+      text-shadow: 0 2px 4px rgba(0,0,0,0.3);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .score-board {
+      display: flex;
+      gap: 12px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    .stat-pill {
+      background: rgba(255, 255, 255, 0.14);
+      backdrop-filter: blur(6px);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      padding: 6px 16px;
+      border-radius: 999px;
+      font-weight: 800;
+      font-size: 0.95rem;
+      box-shadow: inset 0 1px 0 rgba(255,255,255,0.2);
+    }
+
+    .stat-pill.combo {
+      background: linear-gradient(135deg, #f59e0b, #ea580c);
+      border-color: #fde047;
+      color: white;
+      box-shadow: 0 0 14px rgba(245, 158, 11, 0.6);
+      animation: pulseGlow 2s infinite;
+    }
+
+    @keyframes pulseGlow {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.04); }
+    }
+
+    .container {
+      max-width: 1240px;
+      margin: 18px auto;
+      padding: 0 16px 36px;
+    }
+
+    .level-section {
+      margin-bottom: 18px;
+    }
+
+    .level-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .level-group {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      flex: 1;
+    }
+
+    .lvl-btn {
+      flex: 1;
+      min-width: 185px;
+      padding: 12px 14px;
+      border: 2px solid #cbd5e1;
+      border-bottom-width: 5px;
+      background: white;
+      border-radius: 14px;
+      font-weight: 800;
+      font-size: 0.98rem;
+      cursor: pointer;
+      color: var(--text);
+      transition: all 0.12s;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 3px;
+      position: relative;
+    }
+
+    .lvl-btn:active:not(.locked) {
+      transform: translateY(3px);
+      border-bottom-width: 2px;
+    }
+
+    .lvl-btn small {
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--muted);
+    }
+
+    .lvl-btn.active {
+      border-color: #2563eb;
+      border-bottom-color: #1e40af;
+      background: linear-gradient(180deg, #eff6ff 0%, #dbeafe 100%);
+      color: #1e3a8a;
+      box-shadow: 0 4px 12px rgba(37, 99, 235, 0.2);
+    }
+
+    .lvl-btn.active small {
+      color: #2563eb;
+    }
+
+    .lvl-btn.locked {
+      background: #e2e8f0;
+      border-color: #cbd5e1;
+      border-bottom-color: #94a3b8;
+      color: #64748b;
+      cursor: not-allowed;
+      opacity: 0.85;
+    }
+
+    .lvl-btn.locked small {
+      color: #b45309;
+      font-weight: 800;
+    }
+
+    .tool-btns {
+      display: flex;
+      gap: 8px;
+    }
+
+    .sound-btn {
+      padding: 14px 14px;
+      border: 2px solid #cbd5e1;
+      border-bottom-width: 5px;
+      background: white;
+      border-radius: 14px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .sound-btn:active {
+      transform: translateY(3px);
+      border-bottom-width: 2px;
+    }
+
+    .rule-notice {
+      margin-top: 10px;
+      background: rgba(255, 255, 255, 0.78);
+      backdrop-filter: blur(6px);
+      border: 1px solid rgba(148, 163, 184, 0.4);
+      color: #334155;
+      padding: 8px 16px;
+      border-radius: 10px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+      align-items: center;
+    }
+
+    .unlock-toast {
+      display: none;
+      margin-top: 10px;
+      background: linear-gradient(90deg, #f59e0b, #ea580c);
+      color: white;
+      padding: 10px 18px;
+      border-radius: 12px;
+      font-weight: 900;
+      font-size: 1.02rem;
+      text-align: center;
+      box-shadow: 0 6px 16px rgba(234, 88, 12, 0.35);
+      animation: bounceIn 0.5s ease;
+    }
+
+    @keyframes bounceIn {
+      0% { transform: scale(0.9); opacity: 0; }
+      60% { transform: scale(1.03); opacity: 1; }
+      100% { transform: scale(1); }
+    }
+
+    .game-grid {
+      display: grid;
+      grid-template-columns: 0.88fr 1.32fr 0.92fr;
+      gap: 18px;
+      align-items: stretch;
+    }
+
+    @media (max-width: 1024px) {
+      .game-grid { grid-template-columns: 1fr 1fr; }
+      .reward-card { grid-column: span 2; }
+    }
+
+    @media (max-width: 720px) {
+      .game-grid { grid-template-columns: 1fr; }
+      .reward-card { grid-column: span 1; }
+    }
+
+    .card {
+      background: var(--card);
+      backdrop-filter: blur(10px);
+      border-radius: 20px;
+      padding: 20px;
+      box-shadow: 0 10px 25px rgba(15, 23, 42, 0.08);
+      border: 2px solid rgba(255, 255, 255, 0.9);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+
+    @keyframes cardShake {
+      0%, 100% { transform: translateX(0); }
+      20% { transform: translateX(-8px); }
+      40% { transform: translateX(8px); }
+      60% { transform: translateX(-6px); }
+      80% { transform: translateX(6px); }
+    }
+
+    .shake-anim {
+      animation: cardShake 0.4s ease;
+    }
+
+    @keyframes successPulse {
+      0% { box-shadow: 0 0 0 0 rgba(34, 197, 94, 0.6); }
+      70% { box-shadow: 0 0 0 16px rgba(34, 197, 94, 0); }
+      100% { box-shadow: 0 10px 25px rgba(15, 23, 42, 0.08); }
+    }
+
+    .success-anim {
+      animation: successPulse 0.7s ease;
+    }
+
+    .canvas-box {
+      width: 100%;
+      min-height: 320px;
+      background: radial-gradient(circle at center, #ffffff 0%, #eff6ff 100%);
+      border: 2px solid #bfdbfe;
+      border-radius: 16px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 14px;
+      box-shadow: inset 0 2px 8px rgba(37, 99, 235, 0.06);
+    }
+
+    canvas#sectorCanvas {
+      width: 260px;
+      height: 245px;
+      display: block;
+      flex-shrink: 0;
+    }
+
+    .tip-badge {
+      margin-top: 8px;
+      background: linear-gradient(90deg, #0284c7, #2563eb);
+      color: white;
+      padding: 6px 16px;
+      border-radius: 999px;
+      font-size: 0.92rem;
+      font-weight: 800;
+      box-shadow: 0 3px 8px rgba(37, 99, 235, 0.25);
+    }
+
+    .paper-reminder {
+      margin-top: 10px;
+      font-size: 0.86rem;
+      color: var(--muted);
+      font-weight: 700;
+    }
+
+    .q-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .q-tag {
+      background: linear-gradient(135deg, #ffedd5, #fed7aa);
+      color: #c2410c;
+      font-weight: 800;
+      padding: 5px 14px;
+      border-radius: 10px;
+      font-size: 0.94rem;
+      border: 1px solid #fdba74;
+    }
+
+    .q-type-pill {
+      background: #f3e8ff;
+      color: #6b21a8;
+      font-weight: 800;
+      padding: 5px 12px;
+      border-radius: 10px;
+      font-size: 0.85rem;
+      border: 1px solid #d8b4fe;
+    }
+
+    .hint-used-badge {
+      background: #fee2e2;
+      color: #b91c1c;
+      font-weight: 800;
+      padding: 5px 12px;
+      border-radius: 10px;
+      font-size: 0.85rem;
+      display: none;
+    }
+
+    .formula-display {
+      background: linear-gradient(180deg, #f8fafc 0%, #f1f5f9 100%);
+      border: 2.5px solid #93c5fd;
+      border-radius: 16px;
+      padding: 22px 14px;
+      margin: 10px 0;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      font-size: 1.75rem;
+      font-weight: 900;
+      color: #1e293b;
+      box-shadow: inset 0 2px 6px rgba(0,0,0,0.04);
+    }
+
+    .frac {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      vertical-align: middle;
+      font-size: 1.4rem;
+      line-height: 1.1;
+      margin: 0 4px;
+    }
+
+    .frac .num {
+      border-bottom: 3.5px solid #1e293b;
+      padding: 0 7px 3px;
+    }
+
+    .frac .den {
+      padding: 3px 7px 0;
+    }
+
+    .highlight-r { color: #1d4ed8; }
+    .highlight-pi { color: #15803d; }
+    .highlight-frac { color: #c2410c; }
+
+    .input-area {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+      justify-content: center;
+      margin: 16px 0 14px;
+      flex-wrap: wrap;
+    }
+
+    .ans-input {
+      width: 195px;
+      padding: 12px 16px;
+      font-size: 1.5rem;
+      font-weight: 900;
+      border: 3px solid #94a3b8;
+      border-radius: 14px;
+      text-align: center;
+      background: #ffffff;
+      box-shadow: inset 0 2px 5px rgba(0,0,0,0.06);
+      transition: all 0.2s;
+    }
+
+    .ans-input:focus {
+      outline: none;
+      border-color: #2563eb;
+      box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.18);
+    }
+
+    .unit-text {
+      font-size: 1.15rem;
+      font-weight: 800;
+      color: var(--muted);
+    }
+
+    .btn-row {
+      display: flex;
+      gap: 12px;
+      margin-top: 8px;
+    }
+
+    .btn {
+      flex: 1;
+      padding: 13px 16px;
+      border: none;
+      border-radius: 14px;
+      font-size: 1.06rem;
+      font-weight: 800;
+      cursor: pointer;
+      transition: all 0.1s;
+    }
+
+    .btn-submit {
+      background: linear-gradient(180deg, #3b82f6 0%, #2563eb 100%);
+      color: white;
+      box-shadow: 0 5px 0 #1d4ed8, 0 8px 15px rgba(37, 99, 235, 0.3);
+    }
+
+    .btn-submit:active {
+      transform: translateY(4px);
+      box-shadow: 0 1px 0 #1d4ed8;
+    }
+
+    .btn-next {
+      background: linear-gradient(180deg, #22c55e 0%, #16a34a 100%);
+      color: white;
+      box-shadow: 0 5px 0 #15803d, 0 8px 15px rgba(22, 163, 74, 0.3);
+    }
+
+    .btn-next:active {
+      transform: translateY(4px);
+      box-shadow: 0 1px 0 #15803d;
+    }
+
+    .btn-hint {
+      background: linear-gradient(180deg, #ffffff 0%, #f1f5f9 100%);
+      color: #334155;
+      border: 2px solid #cbd5e1;
+      box-shadow: 0 4px 0 #cbd5e1;
+    }
+
+    .btn-hint:active:not(:disabled) {
+      transform: translateY(3px);
+      box-shadow: 0 1px 0 #cbd5e1;
+    }
+
+    .btn:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+    }
+
+    .feedback-box {
+      margin-top: 16px;
+      padding: 13px 16px;
+      border-radius: 14px;
+      font-size: 1.02rem;
+      display: none;
+    }
+
+    .feedback-box.correct {
+      display: block;
+      background: #dcfce7;
+      border: 2px solid #4ade80;
+      color: #14532d;
+    }
+
+    .feedback-box.neutral {
+      display: block;
+      background: #f1f5f9;
+      border: 2px solid #94a3b8;
+      color: #334155;
+    }
+
+    .feedback-box.wrong {
+      display: block;
+      background: #fee2e2;
+      border: 2px solid #f87171;
+      color: #7f1d1d;
+    }
+
+    .step-guide {
+      margin-top: 12px;
+      background: #fffbeb;
+      border: 2px solid #fcd34d;
+      border-radius: 12px;
+      padding: 12px 14px;
+      font-size: 0.96rem;
+      color: #78350f;
+      display: none;
+    }
+
+    .step-guide.show {
+      display: block;
+    }
+
+    .reward-card {
+      justify-content: space-between;
+      transition: all 0.35s ease;
+    }
+
+    .reward-card.theme-easy {
+      background: linear-gradient(180deg, #fffbeb 0%, #fde68a 100%);
+      border: 2.5px solid #f59e0b;
+      color: #78350f;
+    }
+
+    .reward-card.theme-mid {
+      background: linear-gradient(180deg, #e0f2fe 0%, #7dd3fc 100%);
+      border: 2.5px solid #0284c7;
+      color: #0c4a6e;
+    }
+
+    .reward-card.theme-hard {
+      background: linear-gradient(180deg, #1e1b4b 0%, #0f172a 100%);
+      border: 2.5px solid #6366f1;
+      color: #f8fafc;
+    }
+
+    .reward-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .reward-title {
+      font-weight: 900;
+      font-size: 1.06rem;
+    }
+
+    .reward-badge {
+      padding: 3px 12px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 800;
+    }
+
+    .theme-easy .reward-badge {
+      background: #f59e0b;
+      color: white;
+    }
+
+    .theme-mid .reward-badge {
+      background: #0284c7;
+      color: white;
+    }
+
+    .theme-hard .reward-badge {
+      background: rgba(250, 204, 21, 0.22);
+      border: 1px solid #facc15;
+      color: #fef08a;
+    }
+
+    .reward-canvas-wrap {
+      width: 100%;
+      min-height: 255px;
+      border-radius: 16px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      overflow: hidden;
+      border: 2px solid rgba(255, 255, 255, 0.45);
+      box-shadow: inset 0 2px 10px rgba(0, 0, 0, 0.12);
+    }
+
+    canvas#rewardCanvas {
+      width: 245px;
+      height: 260px;
+      display: block;
+      flex-shrink: 0;
+    }
+
+    .streak-progress-box {
+      margin-top: 10px;
+      padding: 9px 12px;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.65);
+      border: 1.5px solid rgba(148, 163, 184, 0.35);
+    }
+
+    .theme-hard .streak-progress-box {
+      background: rgba(15, 23, 42, 0.65);
+      border-color: rgba(99, 102, 241, 0.45);
+    }
+
+    .streak-progress-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.84rem;
+      font-weight: 800;
+      margin-bottom: 6px;
+    }
+
+    .streak-count-pill {
+      padding: 1px 8px;
+      border-radius: 8px;
+      font-size: 0.82rem;
+      font-weight: 900;
+      background: rgba(0, 0, 0, 0.08);
+    }
+
+    .theme-hard .streak-count-pill {
+      background: rgba(255, 255, 255, 0.14);
+      color: #fde047;
+    }
+
+    .streak-segments {
+      display: flex;
+      gap: 5px;
+      height: 12px;
+    }
+
+    .streak-seg {
+      flex: 1;
+      height: 100%;
+      border-radius: 6px;
+      background: rgba(148, 163, 184, 0.35);
+      transition: all 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+      border: 1px solid rgba(0, 0, 0, 0.08);
+    }
+
+    .streak-seg.filled {
+      transform: scaleY(1.1);
+      box-shadow: 0 2px 6px rgba(245, 158, 11, 0.45);
+    }
+
+    .theme-easy .streak-seg.filled {
+      background: linear-gradient(90deg, #f59e0b, #ea580c);
+      border-color: #b45309;
+    }
+
+    .theme-mid .streak-seg.filled {
+      background: linear-gradient(90deg, #0284c7, #2563eb);
+      border-color: #1d4ed8;
+    }
+
+    .theme-hard .streak-seg.filled {
+      background: linear-gradient(90deg, #facc15, #f97316);
+      border-color: #fde047;
+    }
+
+    .reward-footer {
+      text-align: center;
+      font-size: 0.85rem;
+      font-weight: 700;
+      margin-top: 8px;
+    }
+
+    .theme-easy .reward-footer { color: #92400e; }
+    .theme-mid .reward-footer { color: #0369a1; }
+    .theme-hard .reward-footer { color: #e2e8f0; }
+  </style>
+</head>
+<body>
+
+<header>
+  <h1>🍕 扇形面積計算大挑戰（圓周率 = 3.14）</h1>
+  <div class="score-board">
+    <div class="stat-pill">✅ 獨立答對：<span id="correctCount">0</span> 題</div>
+    <div class="stat-pill">🎯 正確率：<span id="accuracyRate">100%</span></div>
+    <div class="stat-pill combo">🔥 <span id="comboLevelName">暖身級</span>連勝：<span id="comboCount">0</span></div>
+  </div>
+</header>
+
+<div class="container">
+  <div class="level-section">
+    <div class="level-bar">
+      <div class="level-group">
+        <button class="lvl-btn active" id="lvl-easy" onclick="trySelectLevel('easy')">
+          <span>🌱 暖身級（分母 2, 4, 5, 10）</span>
+          <small>🥤 主題：手搖飲特調大師</small>
+        </button>
+        <button class="lvl-btn locked" id="lvl-mid" onclick="trySelectLevel('mid')">
+          <span id="lvl-mid-title">🔒 挑戰級（加入分母 3, 6, 8）</span>
+          <small id="lvl-mid-sub">需先在「暖身級」達成 5 連勝解鎖</small>
+        </button>
+        <button class="lvl-btn locked" id="lvl-hard" onclick="trySelectLevel('hard')">
+          <span id="lvl-hard-title">🔒 高手級（先算圓心角分數）</span>
+          <small id="lvl-hard-sub">需先在「挑戰級」達成 5 連勝解鎖</small>
+        </button>
+      </div>
+      <div class="tool-btns">
+        <button class="sound-btn" id="soundToggle" onclick="toggleSound()">🔊 音效：開</button>
+        <button class="sound-btn" onclick="resetUnlocks()" title="重新鎖定挑戰級與高手級">🔄 重設關卡鎖</button>
+      </div>
+    </div>
+
+    <div class="rule-notice">
+      <span>📌 <strong>闖關規則：</strong></span>
+      <span>1. <strong>前一關達成「5 連勝」即可永久解鎖下一關</strong>（需獨立算對，看提示不計連勝）。</span>
+      <span>2. 切換難度時，當前連勝次數會重新計算。</span>
+    </div>
+
+    <div id="unlockToast" class="unlock-toast"></div>
+  </div>
+
+  <div class="game-grid">
+    <!-- 左側：扇形圖形 -->
+    <div class="card">
+      <div class="canvas-box">
+        <canvas id="sectorCanvas" width="300" height="280"></canvas>
+        <div class="tip-badge" id="visualDesc">半徑 6 公分的 3/4 圓</div>
+        <div class="paper-reminder">✏️ 請在計算紙上寫出直式計算過程</div>
+      </div>
+    </div>
+
+    <!-- 中間：算式題目與作答 -->
+    <div class="card" id="mainQuizCard">
+      <div class="q-header">
+        <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+          <span class="q-tag" id="qNumberTag">第 1 題</span>
+          <span class="q-type-pill" id="qTypeTag">✨ 半徑可直接約分</span>
+        </div>
+        <span class="hint-used-badge" id="hintUsedBadge">⚠️ 已看提示（不計分、不推進獎勵）</span>
+      </div>
+
+      <div id="hardPromptText" style="display:none; font-size:1.12rem; font-weight:800; color:#1e3a8a; margin-bottom:6px;"></div>
+
+      <div class="formula-display" id="formulaDisplay"></div>
+
+      <div class="input-area">
+        <span style="font-size:1.35rem; font-weight:900;">＝</span>
+        <input type="number" step="any" id="ansInput" class="ans-input" placeholder="輸入答案" onkeydown="if(event.key==='Enter') handleEnter()" />
+        <span class="unit-text">平方公分</span>
+      </div>
+
+      <div class="btn-row">
+        <button class="btn btn-submit" id="btnSubmit" onclick="checkAnswer()">✔️ 送出答案</button>
+        <button class="btn btn-next" id="btnNext" onclick="nextQuestion()" style="display:none;">➡️ 下一題</button>
+        <button class="btn btn-hint" id="btnHint" onclick="useHint()">💡 查看計算提示</button>
+      </div>
+
+      <div id="feedbackBox" class="feedback-box"></div>
+      <div id="stepGuide" class="step-guide"></div>
+    </div>
+
+    <!-- 右側：三難度專屬動態視覺獎勵畫布 + 5連勝解鎖進度條 -->
+    <div class="card reward-card theme-easy" id="rewardCard">
+      <div class="reward-header">
+        <span class="reward-title" id="rewardTitle">🥤 手搖飲特調大師</span>
+        <span class="reward-badge" id="rewardBadge">空玻璃杯</span>
+      </div>
+      <div class="reward-canvas-wrap">
+        <canvas id="rewardCanvas" width="245" height="260"></canvas>
+      </div>
+
+      <!-- 5 連勝解鎖進度條 (1/5 ~ 5/5) -->
+      <div class="streak-progress-box">
+        <div class="streak-progress-header">
+          <span id="streakProgressLabel">🔓 解鎖「挑戰級」進度</span>
+          <span class="streak-count-pill" id="streakCountText">0 / 5</span>
+        </div>
+        <div class="streak-segments" id="streakSegments">
+          <div class="streak-seg" id="seg-1"></div>
+          <div class="streak-seg" id="seg-2"></div>
+          <div class="streak-seg" id="seg-3"></div>
+          <div class="streak-seg" id="seg-4"></div>
+          <div class="streak-seg" id="seg-5"></div>
+        </div>
+      </div>
+
+      <div class="reward-footer" id="rewardFooterText">獨立答對 1 題即可倒入香濃紅茶基底！</div>
+    </div>
+  </div>
+</div>
+
+<script>
+  // ==================== 外部圖檔載入區（含自動備援防破圖機制） ====================
+  const customAssets = {
+    hero: { img: new Image(), loaded: false }
+  };
+
+  customAssets.hero.img.onload = () => {
+    customAssets.hero.loaded = true;
+  };
+  customAssets.hero.img.onerror = () => {
+    customAssets.hero.loaded = false;
+  };
+  customAssets.hero.img.src = 'hero.png';
+
+  // ==================== 音效引擎（無外部檔案） ====================
+  let soundEnabled = true;
+  let audioCtx = null;
+
+  function toggleSound() {
+    soundEnabled = !soundEnabled;
+    document.getElementById('soundToggle').textContent = soundEnabled ? '🔊 音效：開' : '🔇 音效：關';
+  }
+
+  function playTone(type) {
+    if (!soundEnabled) return;
+    try {
+      if (!audioCtx) {
+        audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+      }
+      if (audioCtx.state === 'suspended') audioCtx.resume();
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+      osc.connect(gain);
+      gain.connect(audioCtx.destination);
+
+      const now = audioCtx.currentTime;
+      if (type === 'good') {
+        osc.type = 'triangle';
+        osc.frequency.setValueAtTime(523.25, now);
+        osc.frequency.setValueAtTime(659.25, now + 0.08);
+        osc.frequency.setValueAtTime(783.99, now + 0.16);
+        osc.frequency.setValueAtTime(1046.5, now + 0.24);
+        gain.gain.setValueAtTime(0.24, now);
+        gain.gain.exponentialRampToValueAtTime(0.01, now + 0.45);
+        osc.start(now);
+        osc.stop(now + 0.45);
+      } else if (type === 'unlock') {
+        osc.type = 'square';
+        osc.frequency.setValueAtTime(523.25, now);
+        osc.frequency.setValueAtTime(659.25, now + 0.08);
+        osc.frequency.setValueAtTime(783.99, now + 0.16);
+        osc.frequency.setValueAtTime(1046.5, now + 0.24);
+        osc.frequency.setValueAtTime(1318.5, now + 0.34);
+        gain.gain.setValueAtTime(0.18, now);
+        gain.gain.exponentialRampToValueAtTime(0.01, now + 0.6);
+        osc.start(now);
+        osc.stop(now + 0.6);
+      } else if (type === 'bad') {
+        osc.type = 'sawtooth';
+        osc.frequency.setValueAtTime(210, now);
+        osc.frequency.linearRampToValueAtTime(80, now + 0.35);
+        gain.gain.setValueAtTime(0.22, now);
+        gain.gain.exponentialRampToValueAtTime(0.01, now + 0.38);
+        osc.start(now);
+        osc.stop(now + 0.38);
+      }
+    } catch (e) {}
+  }
+
+  // ==================== 關卡解鎖狀態管理 (5 連勝解鎖下一關) ====================
+  const UNLOCK_STORAGE_KEY = 'sector_game_unlocks_v1';
+  const REQUIRED_STREAK = 5;
+
+  let unlockedLevels = {
+    easy: true,
+    mid: false,
+    hard: false
+  };
+
+  function loadUnlockState() {
+    try {
+      const saved = JSON.parse(localStorage.getItem(UNLOCK_STORAGE_KEY));
+      if (saved && typeof saved === 'object') {
+        unlockedLevels.mid = Boolean(saved.mid);
+        unlockedLevels.hard = Boolean(saved.hard);
+      }
+    } catch (e) {}
+    updateLevelButtonsUI();
+  }
+
+  function saveUnlockState() {
+    try {
+      localStorage.setItem(UNLOCK_STORAGE_KEY, JSON.stringify(unlockedLevels));
+    } catch (e) {}
+  }
+
+  function resetUnlocks() {
+    if (!confirm('確定要重新鎖定「挑戰級」與「高手級」嗎？（適合換下一位同學練習時使用）')) return;
+    unlockedLevels = { easy: true, mid: false, hard: false };
+    saveUnlockState();
+    document.getElementById('unlockToast').style.display = 'none';
+    if (level !== 'easy') {
+      applyLevelSwitch('easy');
+    } else {
+      combo = 0;
+      updateStats();
+      syncRewardThemeUI();
+    }
+    updateLevelButtonsUI();
+  }
+
+  function updateLevelButtonsUI() {
+    const midBtn = document.getElementById('lvl-mid');
+    const midTitle = document.getElementById('lvl-mid-title');
+    const midSub = document.getElementById('lvl-mid-sub');
+
+    if (unlockedLevels.mid) {
+      midBtn.classList.remove('locked');
+      midTitle.textContent = '⚡ 挑戰級（加入分母 3, 6, 8）';
+      midSub.textContent = '🎣 主題：深海釣魚圖鑑';
+    } else {
+      midBtn.classList.add('locked');
+      midTitle.textContent = '🔒 挑戰級（加入分母 3, 6, 8）';
+      midSub.textContent = `需在「暖身級」達成 ${REQUIRED_STREAK} 連勝解鎖`;
+    }
+
+    const hardBtn = document.getElementById('lvl-hard');
+    const hardTitle = document.getElementById('lvl-hard-title');
+    const hardSub = document.getElementById('lvl-hard-sub');
+
+    if (unlockedLevels.hard) {
+      hardBtn.classList.remove('locked');
+      hardTitle.textContent = '🏆 高手級（先算圓心角分數）';
+      hardSub.textContent = '⚔️ 主題：勇者討伐戰';
+    } else {
+      hardBtn.classList.add('locked');
+      hardTitle.textContent = '🔒 高手級（先算圓心角分數）';
+      hardSub.textContent = `需在「挑戰級」達成 ${REQUIRED_STREAK} 連勝解鎖`;
+    }
+
+    document.querySelectorAll('.lvl-btn').forEach(b => b.classList.remove('active'));
+    document.getElementById('lvl-' + level).classList.add('active');
+  }
+
+  function checkAndTriggerUnlock(currentLvl, currentStreak) {
+    if (currentStreak < REQUIRED_STREAK) return false;
+
+    const toast = document.getElementById('unlockToast');
+    if (currentLvl === 'easy' && !unlockedLevels.mid) {
+      unlockedLevels.mid = true;
+      saveUnlockState();
+      updateLevelButtonsUI();
+      playTone('unlock');
+      spawnSparkles(rewardCanvas.width / 2, 120, 45);
+      toast.textContent = '🎊 恭喜達成暖身級 5 連勝！已成功解鎖「⚡ 挑戰級（深海釣魚圖鑑）」！';
+      toast.style.display = 'block';
+      return true;
+    }
+
+    if (currentLvl === 'mid' && !unlockedLevels.hard) {
+      unlockedLevels.hard = true;
+      saveUnlockState();
+      updateLevelButtonsUI();
+      playTone('unlock');
+      spawnSparkles(rewardCanvas.width / 2, 120, 45);
+      toast.textContent = '🎊 太神啦！達成挑戰級 5 連勝！已解鎖最終關卡「🏆 高手級（勇者討伐戰）」！';
+      toast.style.display = 'block';
+      return true;
+    }
+    return false;
+  }
+
+  // ==================== 更新 5 連勝進度條 UI ====================
+  function updateStreakProgressBar() {
+    const labelEl = document.getElementById('streakProgressLabel');
+    const textEl = document.getElementById('streakCountText');
+    const capped = Math.min(combo, REQUIRED_STREAK);
+
+    for (let i = 1; i <= REQUIRED_STREAK; i++) {
+      const seg = document.getElementById('seg-' + i);
+      if (seg) {
+        seg.classList.toggle('filled', i <= capped);
+      }
+    }
+
+    if (level === 'easy') {
+      if (unlockedLevels.mid) {
+        labelEl.textContent = '✅ 挑戰級已解鎖（連勝衝刺）';
+        textEl.textContent = `${combo} 連勝`;
+      } else {
+        labelEl.textContent = '🔓 解鎖「挑戰級」進度';
+        textEl.textContent = `${capped} / ${REQUIRED_STREAK}`;
+      }
+    } else if (level === 'mid') {
+      if (unlockedLevels.hard) {
+        labelEl.textContent = '✅ 高手級已解鎖（連勝衝刺）';
+        textEl.textContent = `${combo} 連勝`;
+      } else {
+        labelEl.textContent = '🔓 解鎖「高手級」進度';
+        textEl.textContent = `${capped} / ${REQUIRED_STREAK}`;
+      }
+    } else {
+      labelEl.textContent = '🔥 勇者必殺能量（5 連勝滿格）';
+      textEl.textContent = `${capped} / ${REQUIRED_STREAK}`;
+    }
+  }
+
+  // ==================== 持續環境動畫與特效引擎 ====================
+  const rewardCanvas = document.getElementById('rewardCanvas');
+  const rCtx = rewardCanvas.getContext('2d');
+  let globalTick = 0;
+
+  let sparkles = [];
+
+  function spawnSparkles(x, y, count = 24) {
+    const colors = ['#fde047', '#38bdf8', '#f472b6', '#4ade80', '#fb923c', '#a855f7'];
+    for (let i = 0; i < count; i++) {
+      const ang = Math.random() * Math.PI * 2;
+      const spd = 1.5 + Math.random() * 4.5;
+      sparkles.push({
+        x, y,
+        vx: Math.cos(ang) * spd,
+        vy: Math.sin(ang) * spd - 2,
+        size: 4 + Math.random() * 4,
+        color: colors[i % colors.length],
+        life: 40 + Math.random() * 20
+      });
+    }
+  }
+
+  // --- 情境 1：暖身級（手搖飲特調） ---
+  let drinkState = {
+    popAnim: 0,
+    spillAngle: 0,
+    splashDrops: []
+  };
+
+  // --- 情境 2：挑戰級（深海釣魚圖鑑） ---
+  const fishCatalog = [
+    { emoji: '🐠', name: '熱帶小丑魚', rarity: '普通' },
+    { emoji: '🐡', name: '鼓鼓河豚', rarity: '稀有' },
+    { emoji: '🐢', name: '深海綠蠵龜', rarity: '珍貴' },
+    { emoji: '🦈', name: '霸氣大白鯊', rarity: '史詩' },
+    { emoji: '🐋', name: '深海藍鯨', rarity: '傳說' },
+    { emoji: '🐉', name: '海洋金龍王', rarity: '神話' }
+  ];
+
+  let fishState = {
+    reelAnim: null,
+    waterSplashes: [],
+    lineSnapAnim: 0,
+    escapedFish: null
+  };
+
+  // --- 情境 3：高手級（勇者打怪 RPG） ---
+  const monsters = [
+    { name: 'Lv.1 森林史萊姆', bodyColor: '#4ade80', eyeColor: '#1e293b' },
+    { name: 'Lv.2 獨眼石巨人', bodyColor: '#94a3b8', eyeColor: '#ef4444' },
+    { name: 'Lv.3 暗黑噴火龍', bodyColor: '#f97316', eyeColor: '#fef08a' },
+    { name: 'Lv.4 深淵大魔王', bodyColor: '#a855f7', eyeColor: '#fde047' }
+  ];
+  let rpgState = {
+    monsterIdx: 0,
+    monsterHp: 3,
+    defeatedTotal: 0,
+    heroX: 64,
+    heroTilt: 0,
+    monsterShake: 0,
+    heroShake: 0,
+    slashEffect: null,
+    fireballEffect: null,
+    monsterDeadAnim: 0,
+    floatingTexts: []
+  };
+
+  function syncRewardThemeUI() {
+    const card = document.getElementById('rewardCard');
+    const title = document.getElementById('rewardTitle');
+    const badge = document.getElementById('rewardBadge');
+    const footer = document.getElementById('rewardFooterText');
+
+    card.classList.remove('theme-easy', 'theme-mid', 'theme-hard');
+    card.classList.add('theme-' + level);
+
+    updateStreakProgressBar();
+
+    if (level === 'easy') {
+      title.textContent = '🥤 手搖飲特調大師';
+      const stages = [
+        '空玻璃杯',
+        '① 紅茶冰塊基底',
+        '② 黑糖珍珠',
+        '③ 海鹽芝士奶蓋',
+        '④ 香草冰淇淋',
+        '⑤ 豪華無敵特調！'
+      ];
+      const stageIdx = Math.min(combo, 5);
+      badge.textContent = combo > 5 ? `👑 傳奇特調 Lv.${combo}` : stages[stageIdx];
+
+      if (!unlockedLevels.mid) {
+        const remain = Math.max(0, REQUIRED_STREAK - combo);
+        footer.textContent = remain > 0
+          ? `還差 ${remain} 題達成 5 連勝，即可解鎖「挑戰級」！`
+          : '豪華特調完成！「挑戰級」已解鎖！';
+      } else {
+        footer.textContent = '挑戰級已解鎖！可隨時切換或繼續衝高連勝！';
+      }
+
+    } else if (level === 'mid') {
+      title.textContent = '🎣 深海釣魚圖鑑';
+      if (combo === 0) {
+        badge.textContent = '魚簍：空空如也';
+      } else {
+        badge.textContent = `🐟 已釣起 ${combo} 隻`;
+      }
+
+      if (!unlockedLevels.hard) {
+        const remain = Math.max(0, REQUIRED_STREAK - combo);
+        footer.textContent = remain > 0
+          ? `還差 ${remain} 題達成 5 連勝，即可解鎖「高手級」！`
+          : '深海藍鯨上鉤！「高手級」已解鎖！';
+      } else {
+        const fIdx = Math.min(Math.max(0, combo - 1), fishCatalog.length - 1);
+        footer.textContent = combo > 0
+          ? `最新釣獲：${fishCatalog[fIdx].name}！高手級已解鎖！`
+          : '高手級已解鎖！繼續釣起傳說海洋金龍王吧！';
+      }
+
+    } else {
+      title.textContent = '⚔️ 勇者討伐戰';
+      badge.textContent = `🏆 已擊敗：${rpgState.defeatedTotal} 隻`;
+      footer.textContent = combo === 0
+        ? '每連勝 3 題擊倒一隻大魔王！'
+        : `怪物剩餘 ${rpgState.monsterHp} 格血量，繼續進攻！`;
+    }
+  }
+
+  function onRewardSuccess(streak) {
+    const unlockedNow = checkAndTriggerUnlock(level, streak);
+    if (!unlockedNow) {
+      playTone('good');
+      spawnSparkles(rewardCanvas.width / 2, 130, 26);
+    }
+
+    if (level === 'easy') {
+      drinkState.popAnim = 1.0;
+      drinkState.spillAngle = 0;
+    } else if (level === 'mid') {
+      const fIdx = Math.min(streak - 1, fishCatalog.length - 1);
+      const fish = fishCatalog[fIdx];
+      fishState.reelAnim = {
+        progress: 0,
+        fishEmoji: fish.emoji,
+        fishName: fish.name
+      };
+      for (let i = 0; i < 16; i++) {
+        fishState.waterSplashes.push({
+          x: 165 + (Math.random() - 0.5) * 30,
+          y: 162,
+          vx: (Math.random() - 0.5) * 4,
+          vy: -2.5 - Math.random() * 3.5,
+          alpha: 1
+        });
+      }
+    } else {
+      const isKill = (rpgState.monsterHp === 1);
+      rpgState.monsterHp = Math.max(0, rpgState.monsterHp - 1);
+
+      let skillName = '⚔️ 勇者斬擊！';
+      let slashColor = '#facc15';
+      if (streak % 3 === 2) {
+        skillName = '🔥 烈焰二連斬！';
+        slashColor = '#fb923c';
+      } else if (streak % 3 === 0) {
+        skillName = '⚡ 雷霆必殺技！';
+        slashColor = '#38bdf8';
+      }
+
+      rpgState.heroX = 120;
+      rpgState.heroTilt = 0.16;
+      rpgState.monsterShake = 14;
+      rpgState.slashEffect = { progress: 0, skillName, color: slashColor };
+      rpgState.floatingTexts.push({
+        text: isKill ? 'CRITICAL! 擊倒！' : '-1 HP!',
+        x: 180,
+        y: 112,
+        vy: -1.4,
+        color: isKill ? '#fde047' : '#f87171',
+        alpha: 1
+      });
+
+      if (isKill) {
+        rpgState.defeatedTotal++;
+        rpgState.monsterDeadAnim = 0.01;
+      }
+    }
+    syncRewardThemeUI();
+  }
+
+  function onRewardFail(hadProgress) {
+    if (hadProgress) playTone('bad');
+
+    if (level === 'easy') {
+      if (hadProgress) {
+        drinkState.spillAngle = 0.01;
+        for (let i = 0; i < 18; i++) {
+          drinkState.splashDrops.push({
+            x: 120 + (Math.random() - 0.5) * 40,
+            y: 145,
+            vx: 2 + Math.random() * 4,
+            vy: -2 + Math.random() * 3,
+            r: 3 + Math.random() * 4,
+            color: i % 3 === 0 ? '#1e293b' : '#b45309',
+            life: 35
+          });
+        }
+      }
+    } else if (level === 'mid') {
+      if (hadProgress) {
+        fishState.lineSnapAnim = 22;
+        fishState.escapedFish = {
+          emoji: '🐟',
+          x: 140,
+          y: 148,
+          vx: 2.5,
+          vy: 1.8,
+          alpha: 1
+        };
+      }
+    } else {
+      rpgState.monsterHp = 3;
+      if (hadProgress) {
+        rpgState.fireballEffect = { progress: 0 };
+        rpgState.heroShake = 14;
+        rpgState.floatingTexts.push({
+          text: '反擊！怪物回滿血',
+          x: 78,
+          y: 120,
+          vy: -1.2,
+          color: '#fb923c',
+          alpha: 1
+        });
+      }
+    }
+    syncRewardThemeUI();
+  }
+
+  function mainAnimationLoop() {
+    globalTick += 0.05;
+
+    sparkles.forEach(s => {
+      s.x += s.vx;
+      s.y += s.vy;
+      s.vy += 0.22;
+      s.life--;
+    });
+    sparkles = sparkles.filter(s => s.life > 0);
+
+    if (drinkState.popAnim > 0) drinkState.popAnim = Math.max(0, drinkState.popAnim - 0.06);
+    if (drinkState.spillAngle > 0) {
+      drinkState.spillAngle += 0.04;
+      if (drinkState.spillAngle >= 1) drinkState.spillAngle = 0;
+    }
+    drinkState.splashDrops.forEach(d => { d.x += d.vx; d.y += d.vy; d.vy += 0.25; d.life--; });
+    drinkState.splashDrops = drinkState.splashDrops.filter(d => d.life > 0);
+
+    if (fishState.reelAnim) {
+      fishState.reelAnim.progress += 0.04;
+      if (fishState.reelAnim.progress >= 1) fishState.reelAnim = null;
+    }
+    fishState.waterSplashes.forEach(s => { s.x += s.vx; s.y += s.vy; s.vy += 0.28; s.alpha -= 0.03; });
+    fishState.waterSplashes = fishState.waterSplashes.filter(s => s.alpha > 0);
+    if (fishState.lineSnapAnim > 0) fishState.lineSnapAnim--;
+    if (fishState.escapedFish) {
+      fishState.escapedFish.x += fishState.escapedFish.vx;
+      fishState.escapedFish.y += fishState.escapedFish.vy;
+      fishState.escapedFish.alpha -= 0.03;
+      if (fishState.escapedFish.alpha <= 0) fishState.escapedFish = null;
+    }
+
+    if (rpgState.heroX > 64) rpgState.heroX = Math.max(64, rpgState.heroX - 3.5);
+    if (rpgState.heroTilt > 0) rpgState.heroTilt = Math.max(0, rpgState.heroTilt - 0.012);
+    if (rpgState.monsterShake > 0) rpgState.monsterShake--;
+    if (rpgState.heroShake > 0) rpgState.heroShake--;
+    if (rpgState.slashEffect) {
+      rpgState.slashEffect.progress += 0.06;
+      if (rpgState.slashEffect.progress >= 1) rpgState.slashEffect = null;
+    }
+    if (rpgState.fireballEffect) {
+      rpgState.fireballEffect.progress += 0.065;
+      if (rpgState.fireballEffect.progress >= 1) rpgState.fireballEffect = null;
+    }
+    if (rpgState.monsterDeadAnim > 0) {
+      rpgState.monsterDeadAnim += 0.035;
+      if (rpgState.monsterDeadAnim >= 1) {
+        rpgState.monsterDeadAnim = 0;
+        rpgState.monsterIdx = (rpgState.monsterIdx + 1) % monsters.length;
+        rpgState.monsterHp = 3;
+        syncRewardThemeUI();
+      }
+    }
+    rpgState.floatingTexts.forEach(ft => { ft.y += ft.vy; ft.alpha -= 0.022; });
+    rpgState.floatingTexts = rpgState.floatingTexts.filter(ft => ft.alpha > 0);
+
+    if (level === 'easy') drawDrinkScene();
+    else if (level === 'mid') drawFishingScene();
+    else drawRpgScene();
+
+    sparkles.forEach(s => {
+      rCtx.save();
+      rCtx.fillStyle = s.color;
+      rCtx.translate(s.x, s.y);
+      rCtx.rotate(globalTick * 2);
+      rCtx.fillRect(-s.size / 2, -s.size / 2, s.size, s.size);
+      rCtx.restore();
+    });
+
+    requestAnimationFrame(mainAnimationLoop);
+  }
+
+  // ---------- 繪製情境 1：手搖飲特調大師 ----------
+  function drawDrinkScene() {
+    const W = rewardCanvas.width, H = rewardCanvas.height;
+    rCtx.clearRect(0, 0, W, H);
+
+    const bg = rCtx.createLinearGradient(0, 0, 0, H);
+    bg.addColorStop(0, '#fef3c7');
+    bg.addColorStop(0.78, '#fde68a');
+    bg.addColorStop(0.78, '#92400e');
+    bg.addColorStop(1, '#78350f');
+    rCtx.fillStyle = bg;
+    rCtx.fillRect(0, 0, W, H);
+
+    if (combo >= 6) {
+      rCtx.save();
+      rCtx.translate(W / 2, 138);
+      rCtx.rotate(globalTick * 0.4);
+      rCtx.fillStyle = 'rgba(251, 191, 36, 0.35)';
+      for (let i = 0; i < 8; i++) {
+        rCtx.rotate(Math.PI / 4);
+        rCtx.fillRect(-6, -90, 12, 180);
+      }
+      rCtx.restore();
+    }
+
+    const scale = 1 + Math.sin(drinkState.popAnim * Math.PI) * 0.14;
+    const tilt = drinkState.spillAngle > 0 ? Math.sin(drinkState.spillAngle * Math.PI) * 0.95 : 0;
+
+    rCtx.save();
+    rCtx.translate(W / 2, 206);
+    rCtx.rotate(tilt);
+    rCtx.scale(scale, scale);
+
+    const cupH = 124, botW = 34, topW = 46;
+
+    if (combo >= 1) {
+      const teaGrad = rCtx.createLinearGradient(0, -cupH + 22, 0, 0);
+      if (combo >= 3) {
+        teaGrad.addColorStop(0, '#f59e0b');
+        teaGrad.addColorStop(1, '#b45309');
+      } else {
+        teaGrad.addColorStop(0, '#d97706');
+        teaGrad.addColorStop(1, '#78350f');
+      }
+      rCtx.fillStyle = teaGrad;
+      rCtx.beginPath();
+      rCtx.moveTo(-botW + 3, -3);
+      rCtx.lineTo(botW - 3, -3);
+      rCtx.lineTo(topW - 5, -cupH + 22);
+      rCtx.lineTo(-topW + 5, -cupH + 22);
+      rCtx.closePath();
+      rCtx.fill();
+
+      const bob = Math.sin(globalTick * 1.5) * 2.5;
+      rCtx.fillStyle = 'rgba(255, 255, 255, 0.42)';
+      rCtx.fillRect(-23, -cupH + 32 + bob, 15, 15);
+      rCtx.fillRect(6, -cupH + 36 - bob, 15, 15);
+    }
+
+    if (combo >= 2) {
+      rCtx.fillStyle = '#1e1b4b';
+      const pearls = [
+        [-21, -10], [-9, -9], [2, -10], [14, -9], [22, -11],
+        [-17, -20], [-5, -19], [8, -20], [19, -19],
+        [-11, -30], [3, -29], [13, -30]
+      ];
+      pearls.forEach(([px, py]) => {
+        rCtx.beginPath();
+        rCtx.arc(px, py, 5.2, 0, Math.PI * 2);
+        rCtx.fill();
+        rCtx.fillStyle = 'rgba(255,255,255,0.4)';
+        rCtx.beginPath();
+        rCtx.arc(px - 1.5, py - 1.5, 1.5, 0, Math.PI * 2);
+        rCtx.fill();
+        rCtx.fillStyle = '#1e1b4b';
+      });
+    }
+
+    if (combo >= 3) {
+      rCtx.fillStyle = '#fffbeb';
+      rCtx.beginPath();
+      rCtx.moveTo(-topW + 4, -cupH + 24);
+      rCtx.lineTo(topW - 4, -cupH + 24);
+      rCtx.lineTo(topW - 2, -cupH + 4);
+      rCtx.lineTo(-topW + 2, -cupH + 4);
+      rCtx.closePath();
+      rCtx.fill();
+
+      rCtx.beginPath();
+      rCtx.arc(-21, -cupH + 24, 7, 0, Math.PI);
+      rCtx.arc(0, -cupH + 24, 9, 0, Math.PI);
+      rCtx.arc(21, -cupH + 24, 7, 0, Math.PI);
+      rCtx.fill();
+    }
+
+    if (combo >= 4) {
+      rCtx.fillStyle = '#fef08a';
+      rCtx.beginPath();
+      rCtx.arc(0, -cupH - 4, 23, Math.PI, 0);
+      rCtx.fill();
+      rCtx.strokeStyle = '#eab308';
+      rCtx.lineWidth = 1.5;
+      rCtx.stroke();
+    }
+
+    if (combo >= 5) {
+      rCtx.save();
+      rCtx.rotate(0.22);
+      rCtx.fillStyle = '#ec4899';
+      rCtx.fillRect(6, -cupH - 44, 10, 102);
+      rCtx.restore();
+
+      rCtx.save();
+      rCtx.rotate(-0.35);
+      rCtx.fillStyle = '#78350f';
+      rCtx.fillRect(-15, -cupH - 35, 8, 38);
+      rCtx.restore();
+
+      rCtx.fillStyle = '#ef4444';
+      rCtx.beginPath();
+      rCtx.arc(0, -cupH - 26, 9.5, 0, Math.PI * 2);
+      rCtx.fill();
+      rCtx.fillStyle = '#22c55e';
+      rCtx.fillRect(-5, -cupH - 37, 10, 4);
+    }
+
+    rCtx.strokeStyle = 'rgba(255, 255, 255, 0.92)';
+    rCtx.lineWidth = 3.5;
+    rCtx.beginPath();
+    rCtx.moveTo(-topW, -cupH);
+    rCtx.lineTo(-botW, 0);
+    rCtx.lineTo(botW, 0);
+    rCtx.lineTo(topW, -cupH);
+    rCtx.stroke();
+
+    rCtx.strokeStyle = 'rgba(255, 255, 255, 0.6)';
+    rCtx.lineWidth = 2.5;
+    rCtx.beginPath();
+    rCtx.moveTo(-topW + 9, -cupH + 12);
+    rCtx.lineTo(-botW + 7, -14);
+    rCtx.stroke();
+
+    rCtx.restore();
+
+    drinkState.splashDrops.forEach(d => {
+      rCtx.fillStyle = d.color;
+      rCtx.beginPath();
+      rCtx.arc(d.x, d.y, d.r, 0, Math.PI * 2);
+      rCtx.fill();
+    });
+  }
+
+  // ---------- 繪製情境 2：深海釣魚圖鑑 ----------
+  function drawFishingScene() {
+    const W = rewardCanvas.width, H = rewardCanvas.height;
+    rCtx.clearRect(0, 0, W, H);
+
+    const sky = rCtx.createLinearGradient(0, 0, 0, 162);
+    sky.addColorStop(0, '#38bdf8');
+    sky.addColorStop(1, '#e0f2fe');
+    rCtx.fillStyle = sky;
+    rCtx.fillRect(0, 0, W, 162);
+
+    if (combo >= 6) {
+      rCtx.save();
+      rCtx.translate(165, 88);
+      rCtx.rotate(globalTick * 0.35);
+      rCtx.fillStyle = 'rgba(253, 224, 71, 0.35)';
+      for (let i = 0; i < 6; i++) {
+        rCtx.rotate(Math.PI / 3);
+        rCtx.fillRect(-5, -75, 10, 150);
+      }
+      rCtx.restore();
+    }
+
+    rCtx.fillStyle = '#fde047';
+    rCtx.beginPath();
+    rCtx.arc(202, 36, 17, 0, Math.PI * 2);
+    rCtx.fill();
+
+    const sea = rCtx.createLinearGradient(0, 160, 0, H);
+    sea.addColorStop(0, '#0284c7');
+    sea.addColorStop(1, '#0369a1');
+    rCtx.fillStyle = sea;
+    rCtx.fillRect(0, 160, W, H - 160);
+
+    rCtx.strokeStyle = 'rgba(255, 255, 255, 0.55)';
+    rCtx.lineWidth = 2.2;
+    rCtx.beginPath();
+    const waveShift = (globalTick * 12) % 30;
+    for (let x = -30 + waveShift; x <= W + 30; x += 30) {
+      rCtx.moveTo(x, 162);
+      rCtx.quadraticCurveTo(x + 15, 155, x + 30, 162);
+    }
+    rCtx.stroke();
+
+    const boatBobY = Math.sin(globalTick * 1.4) * 2.5;
+    const boatTilt = Math.cos(globalTick * 1.4) * 0.04;
+    const boatX = 66, boatY = 162 + boatBobY;
+
+    rCtx.save();
+    rCtx.translate(boatX, boatY);
+    rCtx.rotate(boatTilt);
+
+    rCtx.fillStyle = '#92400e';
+    rCtx.beginPath();
+    rCtx.moveTo(-48, -8);
+    rCtx.lineTo(48, -8);
+    rCtx.lineTo(34, 14);
+    rCtx.lineTo(-34, 14);
+    rCtx.closePath();
+    rCtx.fill();
+    rCtx.strokeStyle = '#451a03';
+    rCtx.lineWidth = 2;
+    rCtx.stroke();
+
+    rCtx.fillStyle = '#f97316';
+    rCtx.beginPath();
+    rCtx.roundRect(-8, -34, 18, 26, 5);
+    rCtx.fill();
+    rCtx.fillStyle = '#fde68a';
+    rCtx.beginPath();
+    rCtx.arc(1, -43, 9, 0, Math.PI * 2);
+    rCtx.fill();
+    rCtx.fillStyle = '#facc15';
+    rCtx.beginPath();
+    rCtx.ellipse(1, -49, 15, 4, 0, 0, Math.PI * 2);
+    rCtx.fill();
+
+    const rodTipX = 75;
+    const rodTipY = -72;
+    rCtx.strokeStyle = '#78350f';
+    rCtx.lineWidth = 3.5;
+    rCtx.beginPath();
+    rCtx.moveTo(8, -24);
+    rCtx.quadraticCurveTo(42, -56, rodTipX, rodTipY);
+    rCtx.stroke();
+
+    const absTipX = boatX + rodTipX;
+    const absTipY = boatY + rodTipY;
+    rCtx.restore();
+
+    rCtx.strokeStyle = '#f8fafc';
+    rCtx.lineWidth = 1.8;
+    rCtx.beginPath();
+    rCtx.moveTo(absTipX, absTipY);
+    if (fishState.lineSnapAnim > 0) {
+      rCtx.lineTo(absTipX + 8, absTipY + 26);
+      rCtx.stroke();
+      rCtx.fillStyle = '#dc2626';
+      rCtx.font = 'bold 13px sans-serif';
+      rCtx.textAlign = 'center';
+      rCtx.fillText('💥 魚線斷了！魚兒逃跑！', W / 2, 66);
+    } else if (fishState.reelAnim) {
+      const p = fishState.reelAnim.progress;
+      const fx = absTipX + 22 * (1 - p);
+      const fy = 165 - p * 78;
+      rCtx.lineTo(fx, fy);
+      rCtx.stroke();
+
+      rCtx.font = '36px sans-serif';
+      rCtx.textAlign = 'center';
+      rCtx.fillText(fishState.reelAnim.fishEmoji, fx, fy + 10);
+
+      rCtx.fillStyle = '#0c4a6e';
+      rCtx.font = 'bold 14px sans-serif';
+      rCtx.fillText(`🎉 釣到「${fishState.reelAnim.fishName}」！`, W / 2, 46);
+    } else {
+      const floatY = 160 + Math.cos(globalTick * 2) * 2;
+      rCtx.lineTo(absTipX + 18, floatY + 4);
+      rCtx.stroke();
+
+      rCtx.fillStyle = '#ef4444';
+      rCtx.beginPath();
+      rCtx.arc(absTipX + 18, floatY, 4.5, 0, Math.PI * 2);
+      rCtx.fill();
+    }
+
+    if (combo > 0) {
+      rCtx.fillStyle = 'rgba(12, 74, 110, 0.72)';
+      rCtx.beginPath();
+      rCtx.roundRect(14, 186, W - 28, 56, 12);
+      rCtx.fill();
+
+      rCtx.fillStyle = '#bae6fd';
+      rCtx.font = 'bold 11px sans-serif';
+      rCtx.textAlign = 'left';
+      rCtx.fillText('🧺 本次漁獲戰利品：', 22, 203);
+
+      const showCount = Math.min(combo, fishCatalog.length);
+      rCtx.font = '24px sans-serif';
+      rCtx.textAlign = 'center';
+      for (let i = 0; i < showCount; i++) {
+        rCtx.fillText(fishCatalog[i].emoji, 36 + i * 33, 231);
+      }
+    } else {
+      const swimX = Math.sin(globalTick) * 12;
+      rCtx.font = '22px sans-serif';
+      rCtx.textAlign = 'center';
+      rCtx.fillText('🐟', 145 + swimX, 208);
+      rCtx.fillText('🐠', 185 - swimX, 228);
+    }
+
+    fishState.waterSplashes.forEach(s => {
+      rCtx.save();
+      rCtx.globalAlpha = Math.max(0, s.alpha);
+      rCtx.fillStyle = '#ffffff';
+      rCtx.beginPath();
+      rCtx.arc(s.x, s.y, 3.5, 0, Math.PI * 2);
+      rCtx.fill();
+      rCtx.restore();
+    });
+
+    if (fishState.escapedFish) {
+      rCtx.save();
+      rCtx.globalAlpha = Math.max(0, fishState.escapedFish.alpha);
+      rCtx.font = '26px sans-serif';
+      rCtx.fillText(fishState.escapedFish.emoji, fishState.escapedFish.x, fishState.escapedFish.y);
+      rCtx.restore();
+    }
+  }
+
+  // ---------- 繪製情境 3：勇者打怪闖關 (RPG，支援 hero.png 立繪與自動備援) ----------
+  function drawRpgScene() {
+    const W = rewardCanvas.width, H = rewardCanvas.height;
+    rCtx.clearRect(0, 0, W, H);
+
+    const bgGrad = rCtx.createLinearGradient(0, 0, 0, H);
+    bgGrad.addColorStop(0, '#1e1b4b');
+    bgGrad.addColorStop(0.75, '#312e81');
+    bgGrad.addColorStop(0.75, '#14532d');
+    bgGrad.addColorStop(1, '#166534');
+    rCtx.fillStyle = bgGrad;
+    rCtx.fillRect(0, 0, W, H);
+
+    rCtx.fillStyle = `rgba(255, 255, 255, ${0.4 + Math.sin(globalTick * 2) * 0.3})`;
+    rCtx.fillRect(28, 28, 3, 3);
+    rCtx.fillRect(210, 42, 2.5, 2.5);
+    rCtx.fillRect(110, 56, 2, 2);
+
+    const m = monsters[rpgState.monsterIdx];
+
+    rCtx.fillStyle = '#f8fafc';
+    rCtx.font = 'bold 13px sans-serif';
+    rCtx.textAlign = 'center';
+    rCtx.fillText(m.name, W / 2, 20);
+
+    const barW = 132, barH = 12, barX = (W - barW) / 2, barY = 28;
+    rCtx.fillStyle = '#0f172a';
+    rCtx.beginPath();
+    rCtx.roundRect(barX - 2, barY - 2, barW + 4, barH + 4, 6);
+    rCtx.fill();
+
+    for (let i = 0; i < 3; i++) {
+      rCtx.fillStyle = i < rpgState.monsterHp ? '#ef4444' : '#334155';
+      rCtx.fillRect(barX + i * 44 + 1, barY, 42, barH);
+    }
+
+    const groundY = 194;
+
+    const heroBreath = Math.sin(globalTick * 1.8) * 2.2;
+    const hShakeX = rpgState.heroShake > 0 ? Math.sin(rpgState.heroShake * 2) * 5 : 0;
+    const hx = rpgState.heroX + hShakeX;
+    const hy = groundY;
+
+    rCtx.fillStyle = 'rgba(0, 0, 0, 0.38)';
+    rCtx.beginPath();
+    rCtx.ellipse(hx, hy + 4, 24, 6, 0, 0, Math.PI * 2);
+    rCtx.fill();
+
+    if (customAssets.hero.loaded) {
+      rCtx.save();
+      rCtx.translate(hx, hy + 4);
+      rCtx.rotate(rpgState.heroTilt);
+      const rawW = customAssets.hero.img.naturalWidth || 400;
+      const rawH = customAssets.hero.img.naturalHeight || 450;
+      const drawH = 96 - heroBreath * 0.6;
+      const drawW = drawH * (rawW / rawH);
+      rCtx.drawImage(customAssets.hero.img, -drawW / 2, -drawH, drawW, drawH);
+      rCtx.restore();
+    } else {
+      rCtx.fillStyle = '#dc2626';
+      rCtx.beginPath();
+      rCtx.moveTo(hx - 6, hy - 34 + heroBreath);
+      rCtx.lineTo(hx - 20, hy - 4);
+      rCtx.lineTo(hx - 4, hy - 6);
+      rCtx.fill();
+
+      rCtx.fillStyle = '#3b82f6';
+      rCtx.beginPath();
+      rCtx.roundRect(hx - 11, hy - 36 + heroBreath, 22, 26 - heroBreath, 6);
+      rCtx.fill();
+
+      rCtx.fillStyle = '#fde68a';
+      rCtx.beginPath();
+      rCtx.arc(hx, hy - 46 + heroBreath, 12, 0, Math.PI * 2);
+      rCtx.fill();
+
+      rCtx.fillStyle = '#eab308';
+      rCtx.beginPath();
+      rCtx.arc(hx, hy - 49 + heroBreath, 12, Math.PI, 0);
+      rCtx.fill();
+
+      rCtx.save();
+      rCtx.translate(hx + 12, hy - 24 + heroBreath);
+      rCtx.rotate(rpgState.slashEffect ? 0.6 : -0.45 + Math.sin(globalTick * 1.8) * 0.06);
+      rCtx.fillStyle = '#e2e8f0';
+      rCtx.fillRect(0, -28, 5, 28);
+      rCtx.fillStyle = '#f59e0b';
+      rCtx.fillRect(-5, -4, 15, 4);
+      rCtx.restore();
+    }
+
+    rCtx.fillStyle = '#93c5fd';
+    rCtx.font = 'bold 11px sans-serif';
+    rCtx.fillText('數學勇者', hx, hy + 20);
+
+    const mBreath = Math.cos(globalTick * 1.6) * 2.5;
+    const mShakeX = rpgState.monsterShake > 0 ? Math.sin(rpgState.monsterShake * 2.5) * 7 : 0;
+    const mx = 182 + mShakeX;
+    const my = groundY;
+    const mAlpha = rpgState.monsterDeadAnim > 0 ? Math.max(0, 1 - rpgState.monsterDeadAnim) : 1;
+
+    rCtx.save();
+    rCtx.globalAlpha = mAlpha;
+    rCtx.fillStyle = 'rgba(0, 0, 0, 0.35)';
+    rCtx.beginPath();
+    rCtx.ellipse(mx, my + 4, 24, 6, 0, 0, Math.PI * 2);
+    rCtx.fill();
+
+    rCtx.fillStyle = m.bodyColor;
+    rCtx.beginPath();
+    rCtx.arc(mx, my - 26 + mBreath, 28, Math.PI, 0);
+    rCtx.lineTo(mx + 30, my);
+    rCtx.lineTo(mx - 30, my);
+    rCtx.closePath();
+    rCtx.fill();
+    rCtx.strokeStyle = '#0f172a';
+    rCtx.lineWidth = 2;
+    rCtx.stroke();
+
+    rCtx.fillStyle = '#fef08a';
+    rCtx.beginPath();
+    rCtx.moveTo(mx - 18, my - 46 + mBreath);
+    rCtx.lineTo(mx - 24, my - 62 + mBreath);
+    rCtx.lineTo(mx - 8, my - 52 + mBreath);
+    rCtx.fill();
+    rCtx.beginPath();
+    rCtx.moveTo(mx + 18, my - 46 + mBreath);
+    rCtx.lineTo(mx + 24, my - 62 + mBreath);
+    rCtx.lineTo(mx + 8, my - 52 + mBreath);
+    rCtx.fill();
+
+    rCtx.fillStyle = m.eyeColor;
+    rCtx.beginPath();
+    rCtx.arc(mx - 10, my - 28 + mBreath, 4.5, 0, Math.PI * 2);
+    rCtx.arc(mx + 10, my - 28 + mBreath, 4.5, 0, Math.PI * 2);
+    rCtx.fill();
+
+    rCtx.strokeStyle = '#0f172a';
+    rCtx.lineWidth = 2.5;
+    rCtx.beginPath();
+    rCtx.arc(mx, my - 15 + mBreath, 8, Math.PI, 0);
+    rCtx.stroke();
+    rCtx.restore();
+
+    if (rpgState.slashEffect) {
+      const p = rpgState.slashEffect.progress;
+      rCtx.save();
+      rCtx.strokeStyle = rpgState.slashEffect.color;
+      rCtx.lineWidth = 6 * (1 - p * 0.5);
+      rCtx.beginPath();
+      rCtx.arc(mx - 5, my - 28, 36, -0.8 + p, 1.2 + p);
+      rCtx.stroke();
+
+      rCtx.fillStyle = rpgState.slashEffect.color;
+      rCtx.font = 'bold 14px sans-serif';
+      rCtx.textAlign = 'center';
+      rCtx.fillText(rpgState.slashEffect.skillName, W / 2, 68);
+      rCtx.restore();
+    }
+
+    if (rpgState.fireballEffect) {
+      const p = rpgState.fireballEffect.progress;
+      const fx = mx - p * (mx - hx);
+      rCtx.font = '28px sans-serif';
+      rCtx.textAlign = 'center';
+      rCtx.fillText('🔥', fx, my - 26);
+    }
+
+    rpgState.floatingTexts.forEach(ft => {
+      rCtx.save();
+      rCtx.globalAlpha = Math.max(0, ft.alpha);
+      rCtx.fillStyle = ft.color;
+      rCtx.font = 'bold 14px sans-serif';
+      rCtx.textAlign = 'center';
+      rCtx.fillText(ft.text, ft.x, ft.y);
+      rCtx.restore();
+    });
+  }
+
+  // ==================== 題庫與狀態管理 ====================
+  let level = 'easy';
+  const levelLabels = {
+    easy: '暖身級',
+    mid: '挑戰級',
+    hard: '高手級'
+  };
+
+  let qCount = 0;
+  let correctTotal = 0;
+  let attemptTotal = 0;
+  let combo = 0;
+  let currentProblem = null;
+  let isSolvedCurrent = false;
+  let hintUsedCurrent = false;
+  let lastSignature = '';
+
+  const fractionPools = {
+    easy: [
+      { num: 1, den: 2 },
+      { num: 1, den: 4 },
+      { num: 3, den: 4 },
+      { num: 1, den: 5 },
+      { num: 2, den: 5 },
+      { num: 3, den: 5 },
+      { num: 4, den: 5 },
+      { num: 1, den: 10 },
+      { num: 3, den: 10 },
+      { num: 7, den: 10 }
+    ],
+    mid: [
+      { num: 1, den: 3 },
+      { num: 2, den: 3 },
+      { num: 1, den: 6 },
+      { num: 5, den: 6 },
+      { num: 1, den: 8 },
+      { num: 3, den: 8 },
+      { num: 5, den: 8 },
+      { num: 7, den: 8 },
+      { num: 3, den: 4 },
+      { num: 2, den: 5 }
+    ],
+    hard: [
+      { num: 1, den: 3, angle: 120 },
+      { num: 2, den: 3, angle: 240 },
+      { num: 3, den: 4, angle: 270 },
+      { num: 1, den: 6, angle: 60 },
+      { num: 5, den: 6, angle: 300 },
+      { num: 1, den: 8, angle: 45 },
+      { num: 3, den: 8, angle: 135 },
+      { num: 5, den: 8, angle: 225 },
+      { num: 2, den: 5, angle: 144 },
+      { num: 3, den: 5, angle: 216 }
+    ]
+  };
+
+  function buildAllValidProblems(lvl) {
+    const pool = fractionPools[lvl];
+    const list = [];
+
+    for (const frac of pool) {
+      for (let r = 2; r <= 15; r++) {
+        const rSquared = r * r;
+        if ((rSquared * 3140 * frac.num) % frac.den === 0) {
+          const directDivisible = (rSquared % frac.den === 0);
+          const piDivisible = ((314 * frac.num) % frac.den === 0);
+
+          const rawAns = (rSquared * 314 * frac.num) / (frac.den * 100);
+          const answer = Number(rawAns.toFixed(4));
+          const angle = frac.angle || Math.round((360 * frac.num) / frac.den);
+
+          list.push({
+            r,
+            num: frac.num,
+            den: frac.den,
+            angle,
+            rSquared,
+            directDivisible,
+            piDivisible,
+            simplifiedInt: directDivisible ? (rSquared / frac.den) * frac.num : null,
+            piReducedVal: piDivisible ? Number(((314 * frac.num) / (frac.den * 100)).toFixed(4)) : null,
+            answer,
+            sig: `${lvl}-${r}-${frac.num}/${frac.den}`
+          });
+        }
+      }
+    }
+    return list;
+  }
+
+  function trySelectLevel(targetLvl) {
+    if (!unlockedLevels[targetLvl]) {
+      const btn = document.getElementById('lvl-' + targetLvl);
+      btn.classList.remove('shake-anim');
+      void btn.offsetWidth;
+      btn.classList.add('shake-anim');
+      playTone('bad');
+
+      const toast = document.getElementById('unlockToast');
+      toast.textContent = targetLvl === 'mid'
+        ? `🔒 「挑戰級」尚未解鎖！請先在「暖身級」達成 ${REQUIRED_STREAK} 連勝！`
+        : `🔒 「高手級」尚未解鎖！請先在「挑戰級」達成 ${REQUIRED_STREAK} 連勝！`;
+      toast.style.display = 'block';
+      return;
+    }
+
+    if (level === targetLvl) return;
+    applyLevelSwitch(targetLvl);
+  }
+
+  function applyLevelSwitch(newLvl) {
+    level = newLvl;
+    combo = 0;
+    rpgState.monsterHp = 3;
+    rpgState.monsterDeadAnim = 0;
+    drinkState.spillAngle = 0;
+    fishState.reelAnim = null;
+    fishState.lineSnapAnim = 0;
+
+    document.getElementById('comboLevelName').textContent = levelLabels[level];
+    updateStats();
+    syncRewardThemeUI();
+    updateLevelButtonsUI();
+    nextQuestion();
+  }
+
+  function generateProblem() {
+    const candidates = buildAllValidProblems(level);
+    let chosen = candidates[Math.floor(Math.random() * candidates.length)];
+    if (candidates.length > 1 && chosen.sig === lastSignature) {
+      chosen = candidates[Math.floor(Math.random() * candidates.length)];
+    }
+    lastSignature = chosen.sig;
+    return chosen;
+  }
+
+  function nextQuestion() {
+    qCount++;
+    isSolvedCurrent = false;
+    hintUsedCurrent = false;
+    currentProblem = generateProblem();
+
+    document.getElementById('qNumberTag').textContent = `第 ${qCount} 題（${levelLabels[level]}）`;
+    document.getElementById('qTypeTag').textContent = currentProblem.directDivisible
+      ? '✨ 半徑可直接約分'
+      : '🔢 3.14 整體約分型';
+
+    document.getElementById('hintUsedBadge').style.display = 'none';
+    document.getElementById('ansInput').value = '';
+    document.getElementById('ansInput').disabled = false;
+    document.getElementById('ansInput').focus();
+
+    document.getElementById('btnSubmit').style.display = 'inline-block';
+    document.getElementById('btnNext').style.display = 'none';
+    document.getElementById('btnHint').disabled = false;
+    document.getElementById('feedbackBox').className = 'feedback-box';
+    document.getElementById('stepGuide').className = 'step-guide';
+
+    renderProblemUI();
+    drawSectorCanvas(currentProblem);
+  }
+
+  function renderProblemUI() {
+    const {
+      r, num, den, angle, rSquared,
+      directDivisible, piDivisible, simplifiedInt, piReducedVal
+    } = currentProblem;
+
+    const hardPrompt = document.getElementById('hardPromptText');
+    const formulaEl = document.getElementById('formulaDisplay');
+
+    if (level === 'hard') {
+      hardPrompt.style.display = 'block';
+      hardPrompt.textContent = `題目：半徑 ${r} 公分、圓心角 ${angle}° 的扇形，面積是多少？`;
+      formulaEl.innerHTML = `
+        <span class="highlight-r">${r}</span> × <span class="highlight-r">${r}</span> × <span class="highlight-pi">3.14</span> ×
+        <span class="frac highlight-frac">
+          <span class="num">${angle}°</span>
+          <span class="den">360°</span>
+        </span>
+      `;
+    } else {
+      hardPrompt.style.display = 'none';
+      formulaEl.innerHTML = `
+        <span class="highlight-r">${r}</span> × <span class="highlight-r">${r}</span> × <span class="highlight-pi">3.14</span> ×
+        <span class="frac highlight-frac">
+          <span class="num">${num}</span>
+          <span class="den">${den}</span>
+        </span>
+      `;
+    }
+
+    document.getElementById('visualDesc').textContent =
+      level === 'hard' ? `半徑 ${r} 公分・圓心角 ${angle}°` : `半徑 ${r} 公分的 ${num}/${den} 圓`;
+
+    let guideHTML = `<strong>📝 計算步驟提示：</strong><br>`;
+    if (level === 'hard') {
+      guideHTML += `0️⃣ 先把圓心角約成最簡分數：${angle}° ÷ 360° ＝ <strong>${num}/${den}</strong><br>`;
+    }
+
+    if (directDivisible) {
+      guideHTML += `
+        1️⃣ 先算半徑 × 半徑：${r} × ${r} ＝ <strong>${rSquared}</strong><br>
+        2️⃣ 與分數先約分：${rSquared} × ${num}/${den} ＝ (${rSquared} ÷ ${den}) × ${num} ＝ <strong>${simplifiedInt}</strong><br>
+        3️⃣ 最後在計算紙上算出：<strong>${simplifiedInt} × 3.14</strong>
+      `;
+    } else if (piDivisible) {
+      guideHTML += `
+        1️⃣ 先算半徑 × 半徑：${r} × ${r} ＝ <strong>${rSquared}</strong>（無法直接被 ${den} 整除）<br>
+        2️⃣ 改用 <strong>3.14</strong> 和分數先約分：3.14 × ${num}/${den} ＝ <strong>${piReducedVal}</strong><br>
+        3️⃣ 最後在計算紙上算出：<strong>${rSquared} × ${piReducedVal}</strong>
+      `;
+    } else {
+      const fullCircle = Number((rSquared * 3.14).toFixed(4));
+      guideHTML += `
+        1️⃣ 先算完整圓面積：${r} × ${r} × 3.14 ＝ <strong>${fullCircle}</strong><br>
+        2️⃣ 再乘以分子、除以分母：<strong>${fullCircle} × ${num} ÷ ${den}</strong>（在計算紙上算到除盡）
+      `;
+    }
+
+    document.getElementById('stepGuide').innerHTML = guideHTML;
+  }
+
+  function triggerCardFeedbackAnim(cls) {
+    const card = document.getElementById('mainQuizCard');
+    card.classList.remove('shake-anim', 'success-anim');
+    void card.offsetWidth;
+    card.classList.add(cls);
+  }
+
+  function useHint() {
+    if (!hintUsedCurrent && !isSolvedCurrent) {
+      hintUsedCurrent = true;
+      const hadProgress = (combo > 0 || (level === 'hard' && rpgState.monsterHp < 3));
+      combo = 0;
+      onRewardFail(hadProgress);
+      updateStats();
+      document.getElementById('hintUsedBadge').style.display = 'inline-block';
+      if (hadProgress) triggerCardFeedbackAnim('shake-anim');
+    }
+    document.getElementById('stepGuide').classList.add('show');
+    document.getElementById('btnHint').disabled = true;
+  }
+
+  function handleEnter() {
+    if (isSolvedCurrent) {
+      nextQuestion();
+    } else {
+      checkAnswer();
+    }
+  }
+
+  function checkAnswer() {
+    if (isSolvedCurrent) return;
+    const raw = document.getElementById('ansInput').value.trim();
+    const fb = document.getElementById('feedbackBox');
+
+    if (raw === '') {
+      fb.className = 'feedback-box wrong';
+      fb.textContent = '請先在計算紙算完，再輸入數字送出喔！';
+      triggerCardFeedbackAnim('shake-anim');
+      return;
+    }
+
+    const userVal = parseFloat(raw);
+    const { answer, simplifiedInt, rSquared } = currentProblem;
+
+    if (Math.abs(userVal - answer) < 0.001) {
+      isSolvedCurrent = true;
+      document.getElementById('ansInput').disabled = true;
+      document.getElementById('btnSubmit').style.display = 'none';
+      document.getElementById('btnNext').style.display = 'inline-block';
+      document.getElementById('btnHint').disabled = true;
+      triggerCardFeedbackAnim('success-anim');
+
+      if (hintUsedCurrent) {
+        fb.className = 'feedback-box neutral';
+        fb.innerHTML = `✔️ <strong>算對了（${answer} 平方公分）！</strong> 因為本題有使用「計算提示」，不計入答對題數，也無法推進獎勵進度喔！`;
+      } else {
+        attemptTotal++;
+        correctTotal++;
+        combo++;
+        onRewardSuccess(combo);
+        fb.className = 'feedback-box correct';
+        fb.innerHTML = `🎉 <strong>太棒了，獨立答對！</strong> 答案就是 <strong>${answer}</strong> 平方公分（${levelLabels[level]} ${combo} 連勝）！`;
+      }
+    } else {
+      triggerCardFeedbackAnim('shake-anim');
+      const hadProgress = (!hintUsedCurrent && (combo > 0 || (level === 'hard' && rpgState.monsterHp < 3)));
+      if (!hintUsedCurrent) {
+        attemptTotal++;
+        combo = 0;
+      }
+      onRewardFail(hadProgress);
+
+      let diag = '請檢查計算紙上的直式乘法或小數點位置，再算一次看看！';
+      if (simplifiedInt !== null && Math.abs(userVal - simplifiedInt) < 0.01) {
+        diag = `你算出約分後的 <strong>${simplifiedInt}</strong> 了，但忘記最後還要乘以 <strong>3.14</strong> 喔！`;
+      } else if (Math.abs(userVal - (rSquared * 3.14)) < 0.05) {
+        diag = `你算成了「完整圓形」的面積，忘記乘以分數 <strong>${currentProblem.num}/${currentProblem.den}</strong> 囉！`;
+      } else if (Math.abs(userVal - (currentProblem.r * 2 * 3.14 * currentProblem.num / currentProblem.den)) < 0.05) {
+        diag = `注意！圓面積是「<strong>半徑 × 半徑</strong>」，不是「半徑 × 2（直徑）」喔！`;
+      }
+
+      fb.className = 'feedback-box wrong';
+      fb.innerHTML = `❌ <strong>算錯囉！</strong> ${diag}`;
+    }
+
+    updateStats();
+  }
+
+  function updateStats() {
+    document.getElementById('correctCount').textContent = correctTotal;
+    document.getElementById('comboCount').textContent = combo;
+    const rate = attemptTotal === 0 ? 100 : Math.round((correctTotal / attemptTotal) * 100);
+    document.getElementById('accuracyRate').textContent = rate + '%';
+  }
+
+  // ==================== 繪製扇形幾何示意圖 ====================
+  function drawSectorCanvas(prob) {
+    const c = document.getElementById('sectorCanvas');
+    if (!c) return;
+    const ctx = c.getContext('2d');
+    const W = c.width, H = c.height;
+    ctx.clearRect(0, 0, W, H);
+
+    const cx = W / 2;
+    const cy = H / 2 + 6;
+    const drawR = 104;
+
+    ctx.save();
+    ctx.beginPath();
+    ctx.arc(cx, cy, drawR, 0, Math.PI * 2);
+    ctx.strokeStyle = '#cbd5e1';
+    ctx.setLineDash([5, 5]);
+    ctx.lineWidth = 2;
+    ctx.stroke();
+    ctx.restore();
+
+    const rad = (prob.angle * Math.PI) / 180;
+    const grad = ctx.createRadialGradient(cx, cy, 10, cx, cy, drawR);
+    grad.addColorStop(0, 'rgba(59, 130, 246, 0.2)');
+    grad.addColorStop(1, 'rgba(29, 78, 216, 0.42)');
+
+    ctx.beginPath();
+    ctx.moveTo(cx, cy);
+    ctx.arc(cx, cy, drawR, 0, -rad, true);
+    ctx.closePath();
+    ctx.fillStyle = grad;
+    ctx.fill();
+    ctx.strokeStyle = '#1d4ed8';
+    ctx.lineWidth = 3;
+    ctx.stroke();
+
+    ctx.beginPath();
+    ctx.arc(cx, cy, 5, 0, Math.PI * 2);
+    ctx.fillStyle = '#1e293b';
+    ctx.fill();
+
+    ctx.fillStyle = '#1e3a8a';
+    ctx.font = 'bold 15px sans-serif';
+    ctx.textAlign = 'center';
+    ctx.fillText(`${prob.r} cm`, cx + drawR / 2, cy + 20);
+
+    if (level === 'hard') {
+      ctx.beginPath();
+      ctx.arc(cx, cy, 25, 0, -rad, true);
+      ctx.strokeStyle = '#ea580c';
+      ctx.lineWidth = 2.5;
+      ctx.stroke();
+
+      const midAng = -rad / 2;
+      ctx.fillStyle = '#c2410c';
+      ctx.font = 'bold 13px sans-serif';
+      ctx.fillText(`${prob.angle}°`, cx + 42 * Math.cos(midAng), cy + 42 * Math.sin(midAng));
+    }
+  }
+
+  window.addEventListener('DOMContentLoaded', () => {
+    loadUnlockState();
+    syncRewardThemeUI();
+    nextQuestion();
+    requestAnimationFrame(mainAnimationLoop);
+  });
+</script>
+</body>
+</html>
